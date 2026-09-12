@@ -1,0 +1,8 @@
+# The queue is the user's. It never ships.
+
+hush-queue.md
+
+.DS_Store
+Thumbs.db
+*.tmp
+.obsidian/
