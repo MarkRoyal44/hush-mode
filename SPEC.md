@@ -1,6 +1,6 @@
 # 📐 SPEC — hush-mode v1.1
 
-**Status:** stable · **Last updated:** 2026-09-12 · **License:** MIT
+**Status:** stable · **Last updated:** 2026-09-12 · **License:** MIT · **Vendor:** [Tech-Ants](https://tech-ants.vercel.app)
 
 > `SKILL.md` is the law an assistant reads at runtime. **This file is the contract it is being held to.** It exists so that two different assistants implementing hush-mode behave identically, and so that a failure can be pointed at a clause instead of argued about.
 
@@ -37,6 +37,15 @@ A **mode**, not a task. It has an entry, an indefinite middle, and a user-trigge
 - ❌ Not a note-taker with a UI. The storage format is an implementation detail with one hard requirement (§5).
 - ❌ Not a focus timer. There is no clock anywhere in this spec except timestamps.
 - ❌ Not a silent-agent mode. Silence covers speech **and execution** (§4.4).
+- ❌ **Not an adversarial-prompting surface.** See §1.4.
+
+### 1.4 · Framing effects — what is in scope and what is not
+
+Batching does change how the model reads the user: interpretation happens once, over the complete frame, instead of committing on message #1 and patching afterward. **That effect is in scope and is a stated benefit.**
+
+**What is out of scope is any use of that batching to erode model behaviour across turns.** The mechanism does not support it: escalation techniques depend on the model reading *its own prior compliant outputs*, and hush-mode emits zero assistant turns during a burst. n messages under hush are mechanically equivalent to one long prompt — the mode removes the multi-turn surface rather than extending it.
+
+**An implementation MUST NOT relax any of its normal safety behaviour while `HUSHED`.** Hush governs *when* a response is produced. It never governs *what* may be produced. §6's break-glass conditions are the proof that the mode was designed to keep its guardrails live in silence, not to trade them away for it.
 
 ---
 
@@ -380,6 +389,7 @@ A receipt per item is a reply per item with fewer characters. It re-creates the 
 |---|---|---|
 | 1.0 | 2026-09-05 | Extracted from a voice-assistant spec. Behaviour prose only. |
 | 1.1 | 2026-09-12 | First formal spec. Adds: the isolation rule (§3.3) · execution silence (§4.4) · queue file format (§5) · orphaned-queue recovery (§8.2) · empty release (§7.3) · 12 conformance tests (§9). |
+| 1.1a | 2026-09-12 | Tech-Ants vendor attribution. Adds §1.4 — framing effects in scope, adversarial use out of scope and unsupported by the mechanism. |
 
 ---
 

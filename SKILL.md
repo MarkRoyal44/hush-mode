@@ -3,6 +3,8 @@ name: hush-mode
 description: Batch capture with no response. The user dumps thought after thought while the assistant stays completely silent and queues everything, then delivers one consolidated answer on a release phrase. Use when the user says "hush", "just listen", "no replies", "let me dump", "capture only", or otherwise signals they are in capture mode and a reply would interrupt them.
 license: MIT
 version: 1.1
+vendor: Tech-Ants
+homepage: https://tech-ants.vercel.app
 ---
 
 # 🤫 hush-mode

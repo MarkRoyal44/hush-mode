@@ -4,6 +4,8 @@
 
 A skill file for AI assistants. Plain markdown, no dependencies, no build step, no runtime.
 
+<sub>A **[Tech-Ants](https://tech-ants.vercel.app)** product.</sub>
+
 ---
 
 ## The problem
@@ -55,6 +57,37 @@ This is that setting.
 ```
 
 **Four messages in. One answer out.** And it caught something you couldn't see from inside the burst: that thought #4 wasn't part of the conversation you thought you were having.
+
+---
+
+## 🧭 The second use: priming the response route
+
+The obvious use is saving tokens. The less obvious one is **control over how the model reads you.**
+
+Normally, an assistant commits to an interpretation on your *first* message. Everything after that is it defending or patching that first read. If thought #1 was the vaguest one — and it usually is, it's the one you hadn't finished forming — the whole exchange inherits it.
+
+Under hush, nothing is generated until release. So the model's **first and only interpretation pass happens over the complete frame:** all five thoughts, the correction you made at #3, the constraint you remembered at #4.
+
+```
+> hush
+> building a pricing page
+> audience is contractors, not startups
+> they hate anything that looks like a SaaS table
+> actually the real constraint is it has to work printed out
+> okay done
+```
+
+Message #1 alone gets you a SaaS pricing table. **The same five messages batched get you something printable for contractors**, because the constraint arrived before the interpretation instead of after it.
+
+**This is a real lever, and it's worth naming:** you are choosing *when* the model is allowed to form an opinion. Batch the frame, and you buy one good interpretation instead of four corrections to a bad one.
+
+### ⚠️ What this is not
+
+It is **not** a multi-turn jailbreak vector, and the mechanism is the reason why.
+
+Attacks that escalate across turns work by getting the model to **read its own prior compliant answers** — each small concession becomes context that makes the next one easier. Hush-mode produces **zero assistant turns during the burst.** There are no prior answers to build on. Five messages under hush are, mechanically, one long prompt.
+
+**It removes the exact thing those techniques exploit.** If anything, hush-mode is a weaker surface than normal chat, not a stronger one.
 
 ---
 
@@ -177,6 +210,8 @@ Part of a small set of skills built around one idea — **silence is a feature, 
 - 👁️ **[when-to-skill](https://github.com/MarkRoyal44/when-to-skill)** — a dormant auditor that costs nothing until it has something real to say, then tells you which of your skills should have fired, which are missing, and which ran and changed nothing.
 
 ---
+
+Built and maintained by **[Tech-Ants](https://tech-ants.vercel.app)** — web builds, AI installs, and the context layer underneath them.
 
 MIT licensed. Take it, fork it, rename it.
 

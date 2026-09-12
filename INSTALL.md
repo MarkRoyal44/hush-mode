@@ -120,3 +120,5 @@ The queue file at `~/.claude/hush-queue.md` is yours — it stays unless you del
 ---
 
 *Spec: [SPEC.md](./SPEC.md) · Front page: [README.md](./README.md)*
+
+*A [Tech-Ants](https://tech-ants.vercel.app) product.*
